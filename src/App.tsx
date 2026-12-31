@@ -4,6 +4,8 @@ import { AmbientPetals, triggerRomanticBurst } from './components/AmbientPetals'
 import { GreetingCard } from './components/GreetingCard';
 import { KissRevealCard } from './components/KissRevealCard';
 import { LoveBalanceCard } from './components/LoveBalanceCard';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallButton } from './components/PWAInstallButton';
 import { playSoftChime } from './utils/sound';
 
 export default function App() {
@@ -83,14 +85,17 @@ export default function App() {
             </a>
           </nav>
 
-          <button
-            type="button"
-            onClick={handleShowerHearts}
-            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full bg-[#b02a44] px-4 text-xs sm:text-sm font-medium text-[#fffaf5] transition hover:bg-[#c8324e] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af6a] cursor-pointer whitespace-nowrap shrink-0"
-          >
-            <Heart className="h-3.5 w-3.5 fill-current shrink-0" />
-            <span>Shower Hearts</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton />
+            <button
+              type="button"
+              onClick={handleShowerHearts}
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full bg-[#b02a44] px-4 text-xs sm:text-sm font-medium text-[#fffaf5] transition hover:bg-[#c8324e] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4af6a] cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Heart className="h-3.5 w-3.5 fill-current shrink-0" />
+              <span>Shower Hearts</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -119,6 +124,8 @@ export default function App() {
           हर हर महादेव · हमेशा खुश और स्वस्थ रहो, मेरी श्री · Happy New Year 2027
         </p>
       </footer>
+
+      <OfflineIndicator />
     </div>
   );
 }
